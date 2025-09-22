@@ -1,0 +1,31 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  name        String
+  sku         String    @unique
+  price       Float
+  quantity    Int
+  description String?
+  barcode     String?   @unique
+  lastUpdated DateTime  @updatedAt
+  images      String[]
+  category    Category  @relation(fields: [categoryId], references: [id])
+  categoryId  String
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  skuPrefix String    @unique
+  products  Product[]
+}
